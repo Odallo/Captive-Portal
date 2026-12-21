@@ -101,6 +101,29 @@ a {
   letter-spacing: 0.16em;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.admin-link {
+  color: var(--lime);
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.admin-link:hover {
+  text-decoration: underline;
+}
+
+.admin-link:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
 .portal-layout {
   position: relative;
   display: grid;
@@ -350,6 +373,37 @@ p {
   line-height: 1.55;
 }
 
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  color: #525a52;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #d9d8ce;
+  border-radius: 3px;
+  background: #fffefa;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.form-field input::placeholder {
+  color: #999c93;
+}
+
+.form-field input:focus-visible {
+  border-color: var(--forest);
+  outline: 3px solid rgb(23 53 43 / 17%);
+  outline-offset: 1px;
+}
+
 .consent-row input {
   position: absolute;
   width: 1px;
@@ -434,6 +488,13 @@ p {
 .button-arrow {
   font-size: 1.2rem;
   font-weight: 400;
+}
+
+.demo-notice {
+  margin: 0.85rem 0 0;
+  color: #797e74;
+  font-size: 0.66rem;
+  line-height: 1.5;
 }
 
 .terms-details {
@@ -637,6 +698,14 @@ p {
 @media (max-width: 380px) {
   .topbar-label {
     font-size: 0.55rem;
+  }
+
+  .topbar-actions {
+    gap: 0.65rem;
+  }
+
+  .admin-link {
+    font-size: 0.65rem;
   }
 
   .access-card {

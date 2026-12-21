@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17352b">
+    <meta name="description" content="Simulated Fieldhouse guest Wi-Fi admin preview.">
+    <title>Admin Preview | Fieldhouse</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script type="module" src="admin.mjs"></script>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="topbar admin-topbar">
+        <a class="brand" href="index.html" aria-label="Fieldhouse guest Wi-Fi">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 13.5c6.6-5.8 15.4-5.8 22 0M9 18c4.2-3.7 9.8-3.7 14 0M13 22.5c1.8-1.6 4.2-1.6 6 0" />
+              <circle cx="16" cy="27" r="1.5" />
+            </svg>
+          </span>
+          <span>FIELDHOUSE</span>
+        </a>
+        <nav class="admin-nav" aria-label="Main navigation">
+          <span class="admin-nav-label">ADMIN PREVIEW</span>
+          <a href="index.html">Guest portal <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main class="admin-main">
+        <section id="admin-login-view" class="admin-login-layout">
+          <div class="admin-intro">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> BEHIND THE WELCOME</p>
+            <h1>Keep the<br>guest network<br><em>in hand.</em></h1>
+            <p>Review the demo sessions and see how a venue team could manage guest access.</p>
+          </div>
+
+          <section class="admin-card" aria-labelledby="admin-login-title">
+            <p class="card-kicker">STAFF ACCESS</p>
+            <h2 id="admin-login-title">Admin sign in</h2>
+            <p class="admin-card-description">Sign in to open the Fieldhouse network overview.</p>
+            <form id="admin-login-form">
+              <label class="form-field" for="admin-username">
+                <span>Username</span>
+                <input id="admin-username" name="username" type="text" autocomplete="username" placeholder="Admin username" required>
+              </label>
+              <label class="form-field" for="admin-password">
+                <span>Password</span>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Admin password" required>
+              </label>
+              <button class="connect-button admin-submit" type="submit">
+                <span>Open admin preview</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+            <div class="prototype-warning" role="note">
+              <strong>Prototype sign-in</strong>
+              <span>Any non-empty username and password will open this local preview. No account is verified and no credentials are saved.</span>
+            </div>
+            <a class="back-link" href="index.html">← Back to guest sign in</a>
+          </section>
+        </section>
+
+        <section id="admin-dashboard" class="admin-dashboard" aria-labelledby="dashboard-title" hidden>
+          <div class="dashboard-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> FIELDHOUSE · GUEST WI-FI</p>
+              <h1 id="dashboard-title" tabindex="-1">Network overview</h1>
+              <p class="dashboard-subtitle">A snapshot of guest activity for <strong id="admin-name">admin</strong>.</p>
+            </div>
+            <button id="admin-signout" class="signout-button" type="button">Sign out <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div class="preview-banner">
+            <span class="preview-dot"></span>
+            <p><strong>Simulated admin preview</strong> · These are sample sessions, not connected devices.</p>
+          </div>
+
+          <div class="metrics-grid" aria-label="Sample network metrics">
+            <article class="metric-card">
+              <span class="metric-label">ACTIVE SESSIONS</span>
+              <strong id="active-session-count">3</strong>
+              <span class="metric-note">sample devices online</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">DATA USED TODAY</span>
+              <strong>1.8 <small>GB</small></strong>
+              <span class="metric-note">sample usage total</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">GUEST CONNECTIONS</span>
+              <strong>24</strong>
+              <span class="metric-note">sample visits today</span>
+            </article>
+          </div>
+
+          <section class="sessions-panel" aria-labelledby="sessions-title">
+            <div class="sessions-heading">
+              <div>
+                <p class="card-kicker">RIGHT NOW · SAMPLE DATA</p>
+                <h2 id="sessions-title">Guest sessions</h2>
+              </div>
+              <span class="sample-tag">DEMO DATA</span>
+            </div>
+            <ul class="session-list" aria-label="Sample guest sessions">
+              <li class="session-row" data-session-row>
+                <div class="session-person"><strong>Guest session A</strong><span>Phone · demo</span></div>
+                <div class="session-field"><span class="session-label">CONNECTED</span><span>12 min</span></div>
+                <div class="session-field"><span class="session-label">DATA USED</span><span>84 MB</span></div>
+                <div class="session-field"><span class="session-label">STATUS</span><span class="session-state"><i></i>Active</span></div>
+                <div class="session-action"><button class="end-session" type="button" data-end-session>End demo session</button></div>
+              </li>
+              <li class="session-row" data-session-row>
+                <div class="session-person"><strong>Guest session B</strong><span>Laptop · demo</span></div>
+                <div class="session-field"><span class="session-label">CONNECTED</span><span>38 min</span></div>
+                <div class="session-field"><span class="session-label">DATA USED</span><span>216 MB</span></div>
+                <div class="session-field"><span class="session-label">STATUS</span><span class="session-state"><i></i>Active</span></div>
+                <div class="session-action"><button class="end-session" type="button" data-end-session>End demo session</button></div>
+              </li>
+              <li class="session-row" data-session-row>
+                <div class="session-person"><strong>Guest session C</strong><span>Tablet · demo</span></div>
+                <div class="session-field"><span class="session-label">CONNECTED</span><span>1 hr 04 min</span></div>
+                <div class="session-field"><span class="session-label">DATA USED</span><span>132 MB</span></div>
+                <div class="session-field"><span class="session-label">STATUS</span><span class="session-state"><i></i>Active</span></div>
+                <div class="session-action"><button class="end-session" type="button" data-end-session>End demo session</button></div>
+              </li>
+            </ul>
+            <p id="session-feedback" class="session-feedback" role="status" aria-live="polite"></p>
+          </section>
+
+          <p class="dashboard-footnote">Ending a session here changes only this demo screen. A real admin console needs a secured backend and router/controller integration.</p>
+        </section>
+      </main>
+
+      <footer class="page-footer admin-footer">
+        <span>FIELDHOUSE · ADMIN PREVIEW</span>
+        <p>Prototype only. No real accounts, devices, or network activity are managed here.</p>
+      </footer>
+    </div>
+  </body>
+</html>

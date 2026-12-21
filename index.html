@@ -21,7 +21,10 @@
           </span>
           <span>FIELDHOUSE</span>
         </a>
-        <span class="topbar-label">GUEST NETWORK</span>
+        <nav class="topbar-actions" aria-label="Main navigation">
+          <span class="topbar-label">GUEST NETWORK</span>
+          <a class="admin-link" href="admin.html">Admin demo <span aria-hidden="true">↗</span></a>
+        </nav>
       </header>
 
       <main class="portal-layout">
@@ -33,7 +36,7 @@
           </p>
           <div class="welcome-note">
             <span class="note-rule" aria-hidden="true"></span>
-            <p>Guest Wi-Fi, made simple.<br><span>No account needed.</span></p>
+            <p>Guest Wi-Fi, made simple.<br><span>Sign in and settle in.</span></p>
           </div>
           <div class="decorative-signal" aria-hidden="true">
             <span></span><span></span><span></span><i></i>
@@ -45,7 +48,7 @@
             <div class="card-heading">
               <div>
                 <p class="card-kicker">YOU’RE OUR GUEST</p>
-                <h2>Get connected</h2>
+                <h2>Guest sign in</h2>
               </div>
               <div class="signal-stamp" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
@@ -70,6 +73,14 @@
             </div>
 
             <form id="portal-form">
+              <label class="form-field" for="guest-username">
+                <span>Username</span>
+                <input id="guest-username" name="username" type="text" autocomplete="username" placeholder="Your guest username" required>
+              </label>
+              <label class="form-field" for="guest-password">
+                <span>Password</span>
+                <input id="guest-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+              </label>
               <label class="consent-row" for="terms-accepted">
                 <input id="terms-accepted" name="terms-accepted" type="checkbox">
                 <span class="custom-check" aria-hidden="true"></span>
@@ -79,10 +90,12 @@
                 </span>
               </label>
               <button id="connect-button" class="connect-button" type="submit" disabled>
-                <span>Accept &amp; connect</span>
+                <span>Sign in &amp; connect</span>
                 <span class="button-arrow" aria-hidden="true">→</span>
               </button>
             </form>
+
+            <p class="demo-notice">Demo only: credentials are not verified and no network access is granted.</p>
 
             <details class="terms-details" id="terms">
               <summary>Read the sample terms</summary>
@@ -100,8 +113,8 @@
               </svg>
             </div>
             <p class="card-kicker">THAT’S IT</p>
-            <h2>You’re all set.</h2>
-            <p class="success-copy">The guest access flow is complete. Enjoy your time at Fieldhouse.</p>
+            <h2>You’re all set, <span id="connected-username">guest</span>.</h2>
+            <p class="success-copy">The sign-in flow is complete. Enjoy your time at Fieldhouse.</p>
             <div class="simulated-badge"><span></span> Demo session · simulated</div>
             <button id="restart-button" class="replay-button" type="button">Replay the portal flow <span aria-hidden="true">↗</span></button>
           </div>
@@ -115,7 +128,7 @@
 
       <footer class="page-footer">
         <span>FIELDHOUSE · GUEST WI-FI</span>
-        <p>Interactive preview. Access is simulated; this page does not connect a device to a network.</p>
+        <p>Interactive preview. Sign-in and network access are simulated; no device is connected.</p>
       </footer>
     </div>
   </body>
