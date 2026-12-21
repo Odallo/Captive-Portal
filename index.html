@@ -23,7 +23,7 @@
         </a>
         <nav class="topbar-actions" aria-label="Main navigation">
           <span class="topbar-label">GUEST NETWORK</span>
-          <a class="admin-link" href="admin.html">Admin demo <span aria-hidden="true">↗</span></a>
+          <a class="admin-link" href="admin.html">Staff sign in <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
@@ -69,7 +69,7 @@
                 <span class="field-label">NETWORK</span>
                 <strong>Fieldhouse_Guest</strong>
               </div>
-              <span class="availability"><i></i> OPEN</span>
+              <span class="availability"><i></i> SIGN-IN</span>
             </div>
 
             <form id="portal-form">
@@ -90,18 +90,19 @@
                 </span>
               </label>
               <button id="connect-button" class="connect-button" type="submit" disabled>
-                <span>Sign in &amp; connect</span>
+                <span>Sign in</span>
                 <span class="button-arrow" aria-hidden="true">→</span>
               </button>
+              <p id="portal-error" class="form-feedback" role="alert" aria-live="polite"></p>
             </form>
 
-            <p class="demo-notice">Demo only: credentials are not verified and no network access is granted.</p>
+            <p class="demo-notice">Your venue admin must create your account before you sign in.</p>
 
             <details class="terms-details" id="terms">
               <summary>Read the sample terms</summary>
               <div class="details-copy">
-                <p>Use this guest network lawfully and considerately. This sample notice is for demonstration only and is not approved legal text.</p>
-                <p id="privacy"><strong>Privacy:</strong> this visual preview does not collect personal information or connect a device. Replace this sample with the venue’s approved terms and privacy notice before launch.</p>
+                <p>Use this guest network lawfully and considerately. This sample notice is not approved legal text and must be replaced with venue-approved terms before launch.</p>
+                <p id="privacy"><strong>Privacy:</strong> the portal stores your username, a password hash, sign-in session records, and the accepted terms version and time. Failed-login protection temporarily uses the request address in memory. The venue must provide an approved privacy notice explaining data use, retention, and hosting-provider practices.</p>
               </div>
             </details>
           </div>
@@ -113,10 +114,10 @@
               </svg>
             </div>
             <p class="card-kicker">THAT’S IT</p>
-            <h2>You’re all set, <span id="connected-username">guest</span>.</h2>
-            <p class="success-copy">The sign-in flow is complete. Enjoy your time at Fieldhouse.</p>
-            <div class="simulated-badge"><span></span> Demo session · simulated</div>
-            <button id="restart-button" class="replay-button" type="button">Replay the portal flow <span aria-hidden="true">↗</span></button>
+            <h2>You’re signed in, <span id="connected-username">guest</span>.</h2>
+            <p class="success-copy">Your account is active. Internet access still needs the venue’s Wi-Fi gateway, which is not connected to this service yet.</p>
+            <div class="simulated-badge"><span></span> Account active · gateway pending</div>
+            <button id="logout-button" class="replay-button" type="button">Sign out <span aria-hidden="true">↗</span></button>
           </div>
 
           <div class="card-footer">
@@ -128,7 +129,7 @@
 
       <footer class="page-footer">
         <span>FIELDHOUSE · GUEST WI-FI</span>
-        <p>Interactive preview. Sign-in and network access are simulated; no device is connected.</p>
+        <p>Account sign-in is active. Wi-Fi access needs gateway integration.</p>
       </footer>
     </div>
   </body>

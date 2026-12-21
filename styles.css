@@ -497,6 +497,18 @@ p {
   line-height: 1.5;
 }
 
+.form-feedback {
+  min-height: 1rem;
+  margin: 0.55rem 0 0;
+  color: #9b4c37;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+#guest-create-feedback {
+  color: #557447;
+}
+
 .terms-details {
   margin-top: 1.15rem;
   color: #62685f;
@@ -551,6 +563,10 @@ p {
 .connected-view h2 {
   margin-bottom: 0.8rem;
   font-size: 2.45rem;
+}
+
+.connected-view h2 span {
+  overflow-wrap: anywhere;
 }
 
 .success-copy {

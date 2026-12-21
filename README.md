@@ -1,54 +1,131 @@
-# Captive Portal Demo
+# Fieldhouse Captive Portal
 
-A no-dependency, branded front-end prototype for presenting a guest Wi-Fi
-username/password sign-in flow and a separate admin preview. The sample venue
-is named **Fieldhouse**.
+A branded guest sign-in portal and staff console with a Node.js API and
+PostgreSQL database. The sample venue is named **Fieldhouse**.
 
-## Run locally
+Guest and admin credentials are checked against real accounts. Staff can
+create, disable, and re-enable guest accounts, view portal sign-ins, and revoke
+those sign-ins. Passwords are stored as scrypt hashes; browser sessions use
+opaque, HttpOnly cookies whose hashes are stored in the database.
 
-From this directory, start a static web server:
+## What this does — and does not do
+
+The portal authenticates accounts and manages portal sessions. It does **not**
+grant internet access, disconnect a device from Wi-Fi, or enforce bandwidth,
+time, or data limits. Those actions require a compatible router, access point,
+or network controller integration. A normal consumer router usually cannot
+delegate those actions to this app.
+
+The terms and privacy text in the guest page is sample copy, not legal advice.
+Replace it with venue-approved notices before collecting real guest
+information. The app stores usernames, password hashes, portal session records,
+and the accepted terms version and timestamp. It temporarily uses the request
+address in memory for failed-login throttling. Confirm the hosting provider's
+own data and log retention in the venue's privacy notice.
+
+Other current limits:
+
+- Guest accounts are created by admins; there is no guest self-registration,
+  email/SMS verification, password reset, or payment flow.
+- Sessions have an absolute expiry (8 hours by default); there is no idle
+  timeout or device-level session control.
+- Login throttling is in memory. Keep the demo to one app instance; limits are
+  not shared across instances or restarts.
+- Admin actions are audited in PostgreSQL, but there is no audit-log viewer or
+  automated retention policy yet.
+- Integration tests use `pg-mem`; verify deployments against real PostgreSQL
+  before using this for a real venue.
+
+## Local development
+
+Prerequisites: Node.js `>=24.11.0 <25`, npm `11.6.2`, and a reachable
+PostgreSQL database.
+
+1. Install dependencies:
+
+   ```bash
+   npm ci
+   ```
+
+2. Create a local database, then copy `.env.example` to `.env`. Update
+   `DATABASE_URL`, `BOOTSTRAP_ADMIN_USERNAME`, and
+   `BOOTSTRAP_ADMIN_PASSWORD`. Use a unique bootstrap password of at least 16
+   characters.
+
+3. Start the server:
+
+   ```bash
+   node --env-file=.env server.mjs
+   ```
+
+4. Open [http://localhost:8080](http://localhost:8080) for guest sign-in or
+   [http://localhost:8080/admin.html](http://localhost:8080/admin.html) for the
+   staff console.
+
+The initial admin is created the first time the app starts if there is no
+active admin in the database. Once provisioned, the bootstrap variables are
+not needed for normal restarts. Keep `.env` out of version control.
+
+## DigitalOcean App Platform deployment
+
+App Platform can host the web service and connect it to PostgreSQL. Deployment
+requires access to the repository and a DigitalOcean account; no access token
+or password should be shared in chat.
+
+1. Push the project to the GitHub repository and create an App Platform app
+   from that repository.
+2. Configure a Node.js service using the repository's `package-lock.json`,
+   `npm start` as the run command, port `8080`, and one instance. The one
+   instance is important because login throttling is process-local.
+3. Add a managed PostgreSQL database in the same region and connect the app
+   using its private connection string. Set `DATABASE_URL` as a secret runtime
+   environment variable.
+4. Add these runtime variables in App Platform:
+   - `NODE_ENV=production`
+   - `BOOTSTRAP_ADMIN_USERNAME` — a valid admin username
+   - `BOOTSTRAP_ADMIN_PASSWORD` — a unique random password of 16–128
+     characters, stored as a secret
+   - `SESSION_TTL_HOURS=8` (optional; allowed range is 1–24)
+   - `PORTAL_TERMS_VERSION` — a version matching the venue-approved notice
+5. Deploy and wait for the service health check to pass. Verify
+   `https://<app-domain>/api/health`, then sign in to the staff console and
+   create a guest account for the demonstration.
+6. After confirming the admin account works, remove the two
+   `BOOTSTRAP_ADMIN_*` variables from App Platform and redeploy. The existing
+   admin remains in PostgreSQL; these variables are only for initial
+   provisioning.
+7. Give the colleague the HTTPS app URL and a guest account. Share admin
+   credentials through a secure channel, not in this repository or a public
+   message. Test the demonstration flow from a separate device/network.
+
+App Platform provides HTTPS for its app domain. A custom domain can be added
+in the control panel if needed. Keep the app and database in the same region,
+use the database's private connection, and review the service logs and database
+backup settings before using real guest data.
+
+## Tests and checks
+
+Run the automated unit and HTTP integration tests:
 
 ```bash
-python3 -m http.server 8000
+npm test
 ```
 
-Open [http://localhost:8000](http://localhost:8000). To stop the server, press
-Ctrl+C in the terminal.
+The tests cover password hashing and validation, session cookies, role checks,
+terms acceptance recording, admin account/session controls, origin checks,
+and login throttling. `pg-mem` is an in-memory PostgreSQL-compatible test
+database, not a substitute for testing on a managed PostgreSQL instance.
 
-## Guest demo flow
-
-1. Enter any non-empty username and password.
-2. Accept the sample network terms and privacy notice.
-3. Select **Sign in & connect** to show the simulated success screen.
-4. Use **Replay the portal flow** to reset the demo.
-
-## Admin demo flow
-
-1. Select **Admin demo** in the guest page header, or open
-   [http://localhost:8000/admin.html](http://localhost:8000/admin.html).
-2. Enter any non-empty username and password. The demo does not validate or
-   save either value.
-3. Review sample network metrics and sessions. **End demo session** updates
-   only the preview.
-4. Select **Sign out** to return to the admin sign-in screen.
-
-Run the consent behavior tests with:
+Before deploying, also run:
 
 ```bash
-node --test tests/portal.test.mjs
+node --check server.mjs
+node --check db.mjs
+node --check auth.mjs
+node --check api.mjs
+node --check portal.mjs
+node --check admin.mjs
+git diff --check
+npm audit
+npm audit signatures
 ```
-
-## Important limitations
-
-This is a visual and interactive prototype only. It does **not** verify user
-or admin credentials, connect a device to Wi-Fi, authorize internet access,
-enforce session limits, or contact a router. Form values remain in the page
-only and are not saved or sent. Admin metrics and sessions are sample data.
-The Fieldhouse brand and sample legal copy must be replaced with client-approved
-content.
-
-Real user and admin authentication requires a backend. Production admin access
-should enforce server-side roles and authorization, protect credentials and
-sessions, and log security-relevant actions. Real captive-portal behavior also
-requires compatible network hardware or a controller integration so the
-backend can grant and revoke client access.
