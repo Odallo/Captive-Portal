@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17352b">
+    <meta name="description" content="A guest Wi-Fi access portal demo for Fieldhouse.">
+    <title>Guest Wi-Fi | Fieldhouse</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="portal.mjs"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Fieldhouse guest Wi-Fi home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 13.5c6.6-5.8 15.4-5.8 22 0M9 18c4.2-3.7 9.8-3.7 14 0M13 22.5c1.8-1.6 4.2-1.6 6 0" />
+              <circle cx="16" cy="27" r="1.5" />
+            </svg>
+          </span>
+          <span>FIELDHOUSE</span>
+        </a>
+        <span class="topbar-label">GUEST NETWORK</span>
+      </header>
+
+      <main class="portal-layout">
+        <section class="welcome-copy" aria-labelledby="welcome-title">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A GOOD PLACE TO LAND</p>
+          <h1 id="welcome-title">Make yourself<br>at <em>home.</em></h1>
+          <p class="welcome-description">
+            A quick hello, then you’re free to catch up, plan the day, or just unwind.
+          </p>
+          <div class="welcome-note">
+            <span class="note-rule" aria-hidden="true"></span>
+            <p>Guest Wi-Fi, made simple.<br><span>No account needed.</span></p>
+          </div>
+          <div class="decorative-signal" aria-hidden="true">
+            <span></span><span></span><span></span><i></i>
+          </div>
+        </section>
+
+        <section class="access-card" aria-label="Guest Wi-Fi access">
+          <div id="portal-view">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">YOU’RE OUR GUEST</p>
+                <h2>Get connected</h2>
+              </div>
+              <div class="signal-stamp" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M10 24c13-11 31-11 44 0M17 32c9-8 21-8 30 0M24 40c5-4 11-4 16 0" />
+                  <circle cx="32" cy="48" r="2.5" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="network-row">
+              <div class="network-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M3.5 9.5a12.1 12.1 0 0 1 17 0M6.8 13a7.4 7.4 0 0 1 10.4 0M10 16.3a2.9 2.9 0 0 1 4 0" />
+                  <circle cx="12" cy="19.3" r="1" />
+                </svg>
+              </div>
+              <div class="network-copy">
+                <span class="field-label">NETWORK</span>
+                <strong>Fieldhouse_Guest</strong>
+              </div>
+              <span class="availability"><i></i> OPEN</span>
+            </div>
+
+            <form id="portal-form">
+              <label class="consent-row" for="terms-accepted">
+                <input id="terms-accepted" name="terms-accepted" type="checkbox">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span class="consent-copy">
+                  I agree to the <a href="#terms">network terms</a> and
+                  <a href="#privacy">privacy notice</a>.
+                </span>
+              </label>
+              <button id="connect-button" class="connect-button" type="submit" disabled>
+                <span>Accept &amp; connect</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <details class="terms-details" id="terms">
+              <summary>Read the sample terms</summary>
+              <div class="details-copy">
+                <p>Use this guest network lawfully and considerately. This sample notice is for demonstration only and is not approved legal text.</p>
+                <p id="privacy"><strong>Privacy:</strong> this visual preview does not collect personal information or connect a device. Replace this sample with the venue’s approved terms and privacy notice before launch.</p>
+              </div>
+            </details>
+          </div>
+
+          <div id="connected-view" class="connected-view" role="status" aria-live="polite" hidden>
+            <div class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="m13 24 7 7 15-15" />
+              </svg>
+            </div>
+            <p class="card-kicker">THAT’S IT</p>
+            <h2>You’re all set.</h2>
+            <p class="success-copy">The guest access flow is complete. Enjoy your time at Fieldhouse.</p>
+            <div class="simulated-badge"><span></span> Demo session · simulated</div>
+            <button id="restart-button" class="replay-button" type="button">Replay the portal flow <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div class="card-footer">
+            <span class="lock-mark" aria-hidden="true">◇</span>
+            <span>FIELDHOUSE GUEST ACCESS</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>FIELDHOUSE · GUEST WI-FI</span>
+        <p>Interactive preview. Access is simulated; this page does not connect a device to a network.</p>
+      </footer>
+    </div>
+  </body>
+</html>
