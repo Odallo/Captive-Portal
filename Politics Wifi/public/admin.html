@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civic Renewal — Campaign Operations</title>
+  <meta name="theme-color" content="#153d2d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+  <div class="adm-shell">
+    <header class="adm-top">
+      <div class="adm-brand">
+        <span class="adm-mark" aria-hidden="true">DK</span>
+        <div class="adm-brand-text"><span class="adm-word">Civic Renewal</span><span class="adm-tag">Campaign operations</span></div>
+      </div>
+      <div class="adm-actions">
+        <span class="live-pill"><i class="live-dot"></i><span>Live</span></span>
+        <a class="btn btn-secondary btn-top" href="/" target="_blank" rel="noopener">Open campaign portal</a>
+        <button type="button" class="btn btn-secondary btn-top" id="resetBtn">Reset data</button>
+        <button type="button" class="btn btn-danger-soft btn-top" id="logoutBtn">Sign out</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <section class="adm-intro">
+        <div><p class="eyebrow">Hon. David Kariuki · Mavuno Ward</p><h1 id="greeting">Campaign overview.</h1></div>
+        <p class="adm-date" id="admDate">Today</p>
+      </section>
+
+      <section class="adm-grid stats-grid" aria-label="Campaign statistics">
+        <article class="adm-stat is-hero"><div class="stat-head"><span class="stat-label">Supporters online</span><span class="stat-hero-dot"></span></div><div class="stat-value" id="statOnline">—</div><div class="stat-sub">Free community Wi-Fi active now</div></article>
+        <article class="adm-stat"><div class="stat-head"><span class="stat-label">Sessions today</span><span class="stat-ico">↗</span></div><div class="stat-value" id="statSessions">—</div><div class="stat-sub">Supporter Wi-Fi connections</div></article>
+        <article class="adm-stat"><div class="stat-head"><span class="stat-label">Free Wi-Fi granted</span><span class="stat-ico">24h</span></div><div class="stat-value" id="statGranted">—</div><div class="stat-sub">Granted during this time period</div></article>
+        <article class="adm-stat"><div class="stat-head"><span class="stat-label">Not supporting today</span><span class="stat-ico">—</span></div><div class="stat-value" id="statDeclines">—</div><div class="stat-sub" id="statResponseSub">Responses recorded today</div></article>
+      </section>
+
+      <section class="adm-grid main-grid">
+        <section class="adm-card adm-sessions">
+          <div class="adm-card-head"><div><h2>Live supporter sessions</h2><p>Devices currently connected through the campaign portal.</p></div><span class="adm-count" id="sessionCount">—</span></div>
+          <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Response</th><th>Pass</th><th>Device</th><th>Started</th><th>Remaining</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="sessionsBody"><tr><td colspan="7"><div class="empty-state">Loading sessions…</div></td></tr></tbody></table></div>
+        </section>
+
+        <div class="adm-side">
+          <section class="adm-card">
+            <div class="adm-card-head"><div><h2>Response split</h2><p>Anonymous support responses today.</p></div></div>
+            <div class="response-list">
+              <div><span class="response-dot support-dot"></span><span>Support</span><strong id="responseSupport">—</strong></div>
+              <div><span class="response-dot decline-dot"></span><span>Not supporting</span><strong id="responseDecline">—</strong></div>
+            </div>
+            <div class="response-bar" aria-label="Support response split"><span id="supportBar"></span></div>
+          </section>
+
+          <section class="adm-card">
+            <div class="adm-card-head"><div><h2>Campaign network</h2><p>CIVIC_RENEWAL · open community SSID</p></div><span class="status-pill status-active">Healthy</span></div>
+            <dl class="net-list"><div><dt>Candidate</dt><dd>Hon. David Kariuki</dd></div><div><dt>Movement</dt><dd>Civic Renewal</dd></div><div><dt>Ward</dt><dd>Mavuno Ward</dd></div><div><dt>Free pass</dt><dd>24 hours</dd></div><div><dt>Portal</dt><dd>10.10.0.1:8080</dd></div></dl>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="adm-foot">Campaign response data is stored locally · Dashboard refreshes automatically</footer>
+  </div>
+
+  <dialog class="policy-dialog adm-dialog" id="resetDialog" aria-labelledby="resetTitle">
+    <div class="dialog-head"><div><p class="eyebrow">Start fresh</p><h2 id="resetTitle">Reset campaign data?</h2></div><button type="button" class="icon-btn" id="resetClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dialog-body"><p>This restores the campaign sample snapshot: the seeded supporters and response counts come back, and any sessions created during this running example are ended.</p></div>
+    <div class="dialog-foot"><button type="button" class="btn btn-secondary" id="resetCancel">Cancel</button><button type="button" class="btn btn-primary" id="resetConfirm">Reset data</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>

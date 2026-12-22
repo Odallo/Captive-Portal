@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You're online — LiveConnect Hotspot</title>
+  <meta name="theme-color" content="#0a2a5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/hotspot.css">
+  <style>
+    .lc-browse { min-height: 100vh; display: flex; flex-direction: column; background: #eef4fb; }
+    .lc-browse-main { flex: 1; width: min(100%, 620px); margin: 0 auto; padding: 36px 16px 28px; }
+    .lc-browse-card {
+      background: #fff; border: 1px solid #d7e2f0; border-radius: 18px; padding: clamp(22px, 5vw, 34px);
+      box-shadow: 0 24px 50px -30px rgba(10, 42, 94, 0.4);
+    }
+    .lc-browse-tick {
+      width: 54px; height: 54px; margin-bottom: 16px; border-radius: 14px;
+      display: grid; place-items: center; background: #e6f7ec; color: #0a8f3c;
+    }
+    .lc-browse-tick svg { width: 28px; height: 28px; }
+    .lc-browse-card h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 33px); font-weight: 800; letter-spacing: -0.025em; color: #0b1f3a; }
+    .lc-browse-card > p { margin: 0 0 20px; font-size: 14px; line-height: 1.55; color: #5b6b82; }
+    .lc-browse-status {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 18px; padding: 12px 14px; border-radius: 12px;
+      background: #f2f7fd; border: 1px solid #d7e2f0; font-size: 13px; font-weight: 600; color: #0b1f3a;
+    }
+    .lc-browse-status span:last-child { color: #0a8f3c; }
+    .lc-browse-points { display: grid; gap: 9px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 13px; color: #33465f; }
+    .lc-browse-points li { display: flex; gap: 9px; align-items: flex-start; }
+    .lc-browse-points li::before { content: "✓"; color: #0a8f3c; font-weight: 800; }
+    .lc-browse-card .btn { text-decoration: none; }
+    .lc-browse-foot { margin: 0; padding: 0 16px 24px; text-align: center; font-size: 11.5px; color: #5b6b82; }
+    .lc-expired-shade { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(7, 24, 46, 0.66); backdrop-filter: blur(4px); }
+    .lc-expired-box { width: min(100%, 420px); padding: 28px 24px; border-radius: 18px; background: #fff; text-align: center; box-shadow: 0 30px 60px -28px rgba(7, 24, 46, 0.6); }
+    .lc-expired-box .lc-kicker { margin: 0 0 8px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #0a8f3c; }
+    .lc-expired-box h2 { margin: 0 0 8px; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: #0b1f3a; }
+    .lc-expired-box p:not(.lc-kicker) { margin: 0 0 18px; font-size: 13.5px; line-height: 1.55; color: #5b6b82; }
+    .lc-expired-box .btn { text-decoration: none; }
+  </style>
+</head>
+<body class="lc-browse">
+  <header class="lc-top">
+    <div class="lc-top-inner">
+      <span class="lc-brand">
+        <span class="lc-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#1463ff"/>
+            <path d="M6.8 14.2a12.8 12.8 0 0 1 18.4 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10.3 18a8 8 0 0 1 11.4 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+            <circle cx="16" cy="23.1" r="2.3" fill="#3ddc84"/>
+          </svg>
+        </span>
+        <span class="lc-word">LiveConnect</span>
+      </span>
+      <span class="lc-top-tag"><span class="lc-dot" aria-hidden="true"></span> Connected</span>
+    </div>
+  </header>
+
+  <main class="lc-browse-main">
+    <section class="lc-browse-card" aria-labelledby="onlineTitle">
+      <div class="lc-browse-tick" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+      </div>
+      <p class="lc-kicker">LiveConnect_WiFi</p>
+      <h1 id="onlineTitle">You're online.</h1>
+      <p>This is a sample external website. It is served only while your LiveConnect bundle is active — proof that your device has passed through the hotspot gateway.</p>
+      <div class="lc-browse-status">
+        <span>Your bundle status</span>
+        <span id="netMeta">Checking your session…</span>
+      </div>
+      <ul class="lc-browse-points">
+        <li>Your hotspot session is active and your device is authorised.</li>
+        <li>When your time runs out, pages are blocked until you buy a new bundle.</li>
+        <li>Sample page only — no real internet browsing is being proxied.</li>
+      </ul>
+      <a class="btn btn-primary btn-lg" href="/">Back to hotspot portal</a>
+    </section>
+  </main>
+
+  <p class="lc-browse-foot">LiveConnect Hotspot · Sample network page · M-Pesa prompt is simulated</p>
+
+  <div class="lc-expired-shade" id="expiredShade" hidden>
+    <div class="lc-expired-box" role="alertdialog" aria-labelledby="endedTitle" aria-describedby="endedCopy">
+      <p class="lc-kicker">Bundle ended</p>
+      <h2 id="endedTitle">You're offline.</h2>
+      <p id="endedCopy">Your LiveConnect bundle has ended, so pages are blocked until you reconnect. Head back to the portal to buy a new bundle.</p>
+      <a class="btn btn-primary btn-lg" href="/">Return to portal</a>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const meta = document.getElementById('netMeta');
+      const shade = document.getElementById('expiredShade');
+      let session = null;
+      let offset = 0;
+
+      function fmt(ms) {
+        const total = Math.max(0, Math.ceil(ms / 1000));
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        const mm = String(m).padStart(2, '0');
+        const ss = String(s).padStart(2, '0');
+        return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+      }
+
+      function paint() {
+        if (!session || session.status !== 'active') {
+          shade.hidden = false;
+          meta.textContent = 'Bundle ended';
+          return;
+        }
+        const remaining = Math.max(0, session.expiresAt - (Date.now() + offset));
+        if (remaining <= 0) {
+          session.status = 'expired';
+          shade.hidden = false;
+          meta.textContent = 'Bundle ended';
+          return;
+        }
+        shade.hidden = true;
+        meta.textContent = `${session.planName} · ${fmt(remaining)} left`;
+      }
+
+      async function check() {
+        try {
+          const res = await fetch('/api/session');
+          const data = await res.json();
+          offset = (data.serverTime || Date.now()) - Date.now();
+          session = data.session;
+          paint();
+        } catch (_) {
+          meta.textContent = 'Connection lost — is the portal server running?';
+        }
+      }
+
+      setInterval(() => { if (session) paint(); }, 500);
+      setInterval(check, 3000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+      check();
+    })();
+  </script>
+</body>
+</html>

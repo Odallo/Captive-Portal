@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveConnect Ops — Hotspot Console</title>
+  <meta name="theme-color" content="#0a2a5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/hotspot.css">
+</head>
+<body class="admin-body">
+  <div class="adm-shell">
+
+    <header class="adm-top">
+      <div class="adm-brand">
+        <span class="lc-logo lc-logo-sm" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#1463ff"/>
+            <path d="M6.8 14.2a12.8 12.8 0 0 1 18.4 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10.3 18a8 8 0 0 1 11.4 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+            <circle cx="16" cy="23.1" r="2.3" fill="#3ddc84"/>
+          </svg>
+        </span>
+        <span class="adm-brand-text">
+          <span class="adm-word">LiveConnect Ops</span>
+          <span class="adm-tag">Hotspot console</span>
+        </span>
+      </div>
+      <div class="adm-top-actions">
+        <span class="live-pill" id="livePill" title="Dashboard updates automatically">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveText">Live</span>
+        </span>
+        <a class="btn btn-secondary btn-top" href="/" target="_blank" rel="noopener">
+          Open user portal
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg>
+        </a>
+        <button type="button" class="btn btn-secondary btn-top" id="logoutBtn">Sign out</button>
+        <button type="button" class="btn btn-danger-soft btn-top" id="resetBtn">Reset data</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+
+      <div class="adm-intro">
+        <div>
+          <p class="eyebrow">LiveConnect · Hotspot network · Kenya</p>
+          <h1 id="greeting">Good afternoon, operator.</h1>
+        </div>
+        <p class="adm-date" id="adminDate"></p>
+      </div>
+
+      <section class="adm-stats" aria-label="Today at a glance">
+        <article class="adm-stat is-hero">
+          <div class="stat-top">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.8a15 15 0 0 1 19 0"/><path d="M5.8 12.4a10.3 10.3 0 0 1 12.4 0"/><path d="M9.1 16a5.6 5.6 0 0 1 5.8 0"/><circle cx="12" cy="19.2" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="stat-label">Users online</span>
+          </div>
+          <div class="stat-value" id="statOnline">—</div>
+          <div class="stat-sub"><span class="stat-hero-dot" aria-hidden="true"></span>on LiveConnect_WiFi right now</div>
+        </article>
+
+        <article class="adm-stat">
+          <div class="stat-top">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+            </span>
+            <span class="stat-label">Sessions today</span>
+          </div>
+          <div class="stat-value" id="statSessions">—</div>
+          <div class="stat-sub">since midnight</div>
+        </article>
+
+        <article class="adm-stat">
+          <div class="stat-top">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M12 7.5v5M9.8 10.3L12 12.5l2.2-2.2"/></svg>
+            </span>
+            <span class="stat-label">Revenue today</span>
+          </div>
+          <div class="stat-value" id="statRevenue">—</div>
+          <div class="stat-sub">M-Pesa bundles · simulated, no real charges</div>
+        </article>
+
+        <article class="adm-stat">
+          <div class="stat-top">
+            <span class="stat-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5a2 2 0 0 0 0 4V17a1.5 1.5 0 0 0 1.5 1.5h14A1.5 1.5 0 0 0 20.5 17v-3.5a2 2 0 0 1 0-4V8a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 8v1.5Z"/><path d="M14 6.5v11" stroke-dasharray="2.2 2.6"/></svg>
+            </span>
+            <span class="stat-label">Vouchers available</span>
+          </div>
+          <div class="stat-value" id="statVouchers">—</div>
+          <div class="stat-sub" id="statVoucherSub">loading…</div>
+        </article>
+      </section>
+
+      <div class="adm-grid">
+
+        <section class="adm-card adm-sessions">
+          <div class="adm-card-head">
+            <div>
+              <h2>Live sessions</h2>
+              <p>Who's online and what they're on.</p>
+            </div>
+            <span class="adm-count" id="sessionCount">—</span>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Bundle</th>
+                  <th class="col-device">Device</th>
+                  <th>Started</th>
+                  <th>Remaining</th>
+                  <th>Status</th>
+                  <th><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="sessionsBody">
+                <tr><td colspan="7"><div class="empty-state">Loading sessions…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="adm-side">
+          <section class="adm-card">
+            <div class="adm-card-head">
+              <div>
+                <h2>Last 10 hours</h2>
+                <p>Connections started per hour.</p>
+              </div>
+            </div>
+            <div class="chart" id="chart" role="img" aria-label="Connections started per hour over the last 10 hours"></div>
+            <p class="chart-foot" id="chartFoot"></p>
+          </section>
+
+          <section class="adm-card">
+            <div class="adm-card-head">
+              <div>
+                <h2>Network</h2>
+                <p>LiveConnect_WiFi · open SSID</p>
+              </div>
+              <span class="status-pill status-active">Healthy</span>
+            </div>
+            <dl class="net-list">
+              <div><dt>Gateway</dt><dd>10.10.0.1</dd></div>
+              <div><dt>Captive portal</dt><dd>10.10.0.1:8080</dd></div>
+              <div><dt>Access points</dt><dd>2 / 2 online</dd></div>
+              <div><dt>M-Pesa till</dt><dd>5123456</dd></div>
+              <div><dt>DNS probe</dt><dd>Responding</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+
+      <section class="adm-card adm-vouchers">
+        <div class="adm-card-head">
+          <div>
+            <h2>Vouchers</h2>
+            <p>One-time codes. Users redeem them under “Have a voucher code?” on the portal.</p>
+          </div>
+          <form class="voucher-gen" id="voucherForm">
+            <label class="sr-only" for="voucherPlan">Bundle for the new voucher</label>
+            <select class="input adm-select" id="voucherPlan"></select>
+            <button type="submit" class="btn btn-primary adm-gen-btn" id="generateVoucher">Generate code</button>
+          </form>
+        </div>
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Bundle</th>
+                <th>Status</th>
+                <th>Redeemed</th>
+              </tr>
+            </thead>
+            <tbody id="vouchersBody">
+              <tr><td colspan="4"><div class="empty-state">Loading vouchers…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="adm-foot">
+      Data is stored in <code>data/state.json</code> · Dashboard refreshes automatically
+    </footer>
+  </div>
+
+  <dialog class="policy-dialog adm-dialog" id="resetDialog" aria-labelledby="resetTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Start fresh</p>
+        <h2 id="resetTitle">Reset the data?</h2>
+      </div>
+      <button type="button" class="icon-btn" id="resetClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>This restores the original sample snapshot: the seeded users and vouchers come back, and any sessions created during this session are ended. Open user portal tabs will drop back to “disconnected” within a few seconds.</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" id="resetCancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="resetConfirm">Reset data</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

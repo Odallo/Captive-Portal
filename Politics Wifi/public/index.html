@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hon. David Kariuki — Civic Renewal</title>
+  <meta name="description" content="Read the Civic Renewal manifesto for Mavuno Ward and support the campaign to receive free community Wi-Fi.">
+  <meta name="theme-color" content="#153d2d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="portal-body">
+  <div class="portal-shell">
+    <aside class="brand-panel" aria-label="Civic Renewal manifesto">
+      <div class="brand-pattern" aria-hidden="true"></div>
+      <div class="brand-top">
+        <span class="candidate-mark" aria-hidden="true">DK</span>
+        <div class="campaign-brand">
+          <span class="campaign-party">Civic Renewal Movement</span>
+          <span class="campaign-office">Mavuno Ward</span>
+        </div>
+      </div>
+
+      <div class="brand-copy">
+        <p class="eyebrow eyebrow-light">A plan for every neighbourhood</p>
+        <h1>Hon. David Kariuki</h1>
+        <p class="candidate-role">Candidate for Member of County Assembly</p>
+        <blockquote>“A stronger ward, built together.”</blockquote>
+      </div>
+
+      <div class="manifesto-preview">
+        <p class="manifesto-label">Our priorities</p>
+        <div class="priority-list" aria-label="Manifesto priorities">
+          <span><b>01</b> Safe streets</span>
+          <span><b>02</b> Youth jobs</span>
+          <span><b>03</b> Clean water</span>
+          <span><b>04</b> Better schools</span>
+        </div>
+      </div>
+
+      <div class="brand-bottom">
+        <div class="ssid-card">
+          <span class="ssid-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.8a15 15 0 0 1 19 0"/><path d="M5.8 12.4a10.3 10.3 0 0 1 12.4 0"/><path d="M9.1 16a5.6 5.6 0 0 1 5.8 0"/><circle cx="12" cy="19.2" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="ssid-text"><span class="ssid-label">Community network</span><span class="ssid-name">CIVIC_RENEWAL</span></span>
+          <span class="ssid-meta"><span class="pulse-dot"></span> Free</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <header class="portal-topbar">
+        <span class="topbar-help"><strong>Mavuno Ward</strong> · Community Wi-Fi</span>
+      </header>
+
+      <div class="portal-center">
+        <section class="portal-card" id="portalCard" aria-labelledby="viewTitle">
+          <nav class="stepper" id="stepper" aria-label="Connection progress">
+            <div class="step is-active" data-step="1"><span class="step-dot">1</span><span class="step-name">Manifesto</span></div>
+            <span class="step-line" aria-hidden="true"></span>
+            <div class="step" data-step="2"><span class="step-dot">2</span><span class="step-name">Support</span></div>
+            <span class="step-line" aria-hidden="true"></span>
+            <div class="step" data-step="3"><span class="step-dot">3</span><span class="step-name">Connect</span></div>
+          </nav>
+
+          <div class="card-head">
+            <h1 id="viewTitle" tabindex="-1">Loading the manifesto…</h1>
+            <p id="viewSub">Please wait.</p>
+          </div>
+
+          <div id="screen" class="screen">
+            <div class="boot-loader" role="status" aria-label="Loading"><span class="spinner"></span></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="portal-foot"><span>Civic Renewal Movement · Mavuno Ward Community Wi-Fi</span></footer>
+    </main>
+  </div>
+
+  <dialog class="policy-dialog" id="policyDialog" aria-labelledby="policyTitle">
+    <div class="dialog-head">
+      <div><p class="eyebrow">Civic Renewal</p><h2 id="policyTitle">Privacy Notice</h2></div>
+      <button type="button" class="icon-btn" id="policyClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="dialog-body" id="policyBody"></div>
+    <div class="dialog-foot"><button type="button" class="btn btn-secondary" id="policyDone">Got it</button></div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

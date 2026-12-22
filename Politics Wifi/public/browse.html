@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Civic Renewal — Community Wi-Fi</title>
+  <meta name="theme-color" content="#153d2d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .browse-body{min-height:100vh;background:#f4f1e8}.browse-main{width:min(100%,680px);margin:0 auto;padding:28px 16px}.browse-card{border:1px solid #dbe2da;border-radius:14px;background:#fffdf8;padding:clamp(20px,5vw,32px);box-shadow:0 24px 60px -36px rgba(21,61,45,.42)}.browse-status{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;margin:14px 0;border-radius:10px;background:#e8f1ea;color:#173127;font-size:12.5px}.browse-status strong{color:#28784f}.browse-card h1{font-family:'Fraunces',Georgia,serif;font-size:34px;margin:0 0 8px}.browse-card p{color:#68766f;line-height:1.55}.browse-priorities{display:grid;gap:8px;margin:18px 0;padding:0;list-style:none}.browse-priorities li{padding:10px 12px;border:1px solid #dbe2da;border-radius:8px;font-size:13px}.browse-expired{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(21,61,45,.62);backdrop-filter:blur(4px)}.browse-expired[hidden]{display:none}.expired-card{width:min(100%,420px);padding:28px;text-align:center;border-radius:14px;background:#fffdf8}.expired-card h2{font-family:'Fraunces',Georgia,serif}.expired-card p{color:#68766f}.expired-card a{text-decoration:none}
+  </style>
+</head>
+<body class="browse-body">
+  <div class="browse-main">
+    <section class="browse-card">
+      <p class="eyebrow">Civic Renewal · Mavuno Ward</p>
+      <h1>Your support Wi-Fi is active.</h1>
+      <p>This sample page confirms that a supporter session is currently authorised through the campaign captive portal.</p>
+      <div class="browse-status"><span id="netMeta">Checking session…</span><strong>Connected</strong></div>
+      <ul class="browse-priorities"><li>Jobs and enterprise support</li><li>Water and sanitation</li><li>Schools and community health</li><li>Safe, connected streets</li></ul>
+      <a class="btn btn-primary btn-lg" href="/">Back to campaign portal</a>
+    </section>
+  </div>
+  <div class="browse-expired" id="expiredShade" hidden>
+    <div class="expired-card"><p class="eyebrow">Session ended</p><h2>Wi-Fi is no longer active.</h2><p>Return to the campaign portal to read the manifesto and answer the support question again.</p><a class="btn btn-primary" href="/">Return to manifesto</a></div>
+  </div>
+  <script>
+    (()=>{
+      'use strict';
+      const meta=document.getElementById('netMeta'),shade=document.getElementById('expiredShade');
+      let session=null,offset=0;
+      function format(ms){const t=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;return h>0?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+      function paint(){if(!session||session.status!=='active'||session.expiresAt-(Date.now()+offset)<=0){shade.hidden=false;meta.textContent='Session ended';return;}shade.hidden=true;meta.textContent=`Supporter pass · ${format(session.expiresAt-(Date.now()+offset))} left`;}
+      async function check(){try{const res=await fetch('/api/session');const data=await res.json();offset=(data.serverTime||Date.now())-Date.now();session=data.session;paint();}catch(_){meta.textContent='Could not confirm session';}}
+      setInterval(paint,500);setInterval(check,3000);check();
+    })();
+  </script>
+</body>
+</html>

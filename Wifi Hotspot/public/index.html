@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveConnect Hotspot — Pay with M-Pesa</title>
+  <meta name="description" content="LiveConnect Hotspot. Choose a Wi-Fi bundle, pay with M-Pesa and get online in seconds.">
+  <meta name="theme-color" content="#0a2a5e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/hotspot.css">
+</head>
+<body class="portal-body lc-body">
+<div class="lc-page">
+
+  <header class="lc-top">
+    <div class="lc-top-inner">
+      <span class="lc-brand">
+        <span class="lc-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#1463ff"/>
+            <path d="M6.8 14.2a12.8 12.8 0 0 1 18.4 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10.3 18a8 8 0 0 1 11.4 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+            <circle cx="16" cy="23.1" r="2.3" fill="#3ddc84"/>
+          </svg>
+        </span>
+        <span class="lc-word">LiveConnect</span>
+      </span>
+      <span class="lc-top-tag"><span class="lc-dot" aria-hidden="true"></span> Hotspot portal</span>
+    </div>
+  </header>
+
+  <section class="lc-hero">
+    <div class="lc-hero-inner">
+      <div class="lc-hero-copy">
+        <p class="lc-kicker">Pay-as-you-go Wi-Fi · Kenya</p>
+        <h1>Fast internet.<br><span>Pay with M-Pesa.</span></h1>
+        <p class="lc-hero-lede">Choose a bundle, approve the M-Pesa prompt on your phone, and you'll be online in seconds.</p>
+      </div>
+      <div class="lc-net" aria-label="Wi-Fi network LiveConnect_WiFi, open and password free">
+        <span class="lc-net-label">Wi-Fi network</span>
+        <strong class="lc-net-name">LiveConnect_WiFi</strong>
+        <span class="lc-net-meta"><i aria-hidden="true"></i> Open network · no password</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="portal-main lc-main">
+    <div class="portal-center lc-center">
+      <section class="portal-card lc-card" id="portalCard" aria-labelledby="viewTitle">
+        <div class="notice-banner" id="noticeBanner" role="status" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.2" r=".6" fill="currentColor" stroke="none"/></svg>
+          <span id="noticeText"></span>
+          <button type="button" class="notice-close" id="noticeClose" aria-label="Dismiss notice">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <nav class="stepper" id="stepper" aria-label="Connection progress">
+          <div class="step is-active" data-step="1"><span class="step-dot">1</span><span class="step-name">Bundle</span></div>
+          <span class="step-line" aria-hidden="true"></span>
+          <div class="step" data-step="2"><span class="step-dot">2</span><span class="step-name">Details</span></div>
+          <span class="step-line" aria-hidden="true"></span>
+          <div class="step" data-step="3"><span class="step-dot">3</span><span class="step-name">Connect</span></div>
+        </nav>
+
+        <div class="card-head lc-head">
+          <h1 id="viewTitle" tabindex="-1">Choose a bundle.</h1>
+          <p id="viewSub">Loading bundles…</p>
+        </div>
+
+        <div id="screen" class="screen">
+          <div class="boot-loader" role="status" aria-label="Loading">
+            <span class="spinner"></span>
+          </div>
+        </div>
+      </section>
+
+      <p class="lc-support">Need help? Call or WhatsApp <strong>0700 000 111</strong> · 6am–11pm daily</p>
+    </div>
+
+    <footer class="portal-foot lc-foot">
+      <span>LiveConnect Hotspot · M-Pesa payments are simulated · no real charges</span>
+    </footer>
+  </main>
+</div>
+
+<!-- Terms / privacy dialog -->
+<dialog class="policy-dialog" id="policyDialog" aria-labelledby="policyTitle">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">LiveConnect Hotspot</p>
+      <h2 id="policyTitle">Acceptable Use Policy</h2>
+    </div>
+    <button type="button" class="icon-btn" id="policyClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body" id="policyBody"></div>
+  <div class="dialog-foot">
+    <button type="button" class="btn btn-secondary" id="policyDone">Got it</button>
+  </div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
