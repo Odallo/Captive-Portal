@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: wifi-hotspot-portal
+    runtime: python
+    plan: free
+    rootDir: Wifi Hotspot
+    buildCommand: ""
+    startCommand: python3 server.py
+    autoDeploy: true
