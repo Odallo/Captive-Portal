@@ -25,6 +25,8 @@ const DEFAULT_SESSION_HOURS = 8;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const MAX_LOGIN_ATTEMPTS = 8;
 const MAX_IP_LOGIN_ATTEMPTS = 40;
+const REGISTRATION_WINDOW_MS = 60 * 60 * 1000;
+const MAX_REGISTRATIONS_PER_IP = 8;
 const TERMS_VERSION = process.env.PORTAL_TERMS_VERSION || "sample-2026-01";
 const DUMMY_PASSWORD_HASH = await hashPassword(
   randomBytes(24).toString("base64url"),
@@ -135,37 +137,37 @@ async function readJson(request) {
   }
 }
 
-function createLoginLimiter(windowMs) {
-  const failures = new Map();
+function createAttemptLimiter(windowMs) {
+  const attempts = new Map();
 
   return {
     isLimited(key, now, limit) {
-      const state = failures.get(key);
+      const state = attempts.get(key);
       if (!state || now - state.startedAt >= windowMs) {
-        failures.delete(key);
+        attempts.delete(key);
         return false;
       }
       return state.count >= limit;
     },
-    recordFailure(key, now) {
-      const state = failures.get(key);
+    recordAttempt(key, now) {
+      const state = attempts.get(key);
       if (!state || now - state.startedAt >= windowMs) {
-        failures.set(key, { count: 1, startedAt: now });
+        attempts.set(key, { count: 1, startedAt: now });
       } else {
         state.count += 1;
       }
-      if (failures.size > 10_000) {
-        for (const [entryKey, entry] of failures) {
-          if (now - entry.startedAt >= windowMs) failures.delete(entryKey);
-          if (failures.size <= 10_000) return;
+      if (attempts.size > 10_000) {
+        for (const [entryKey, entry] of attempts) {
+          if (now - entry.startedAt >= windowMs) attempts.delete(entryKey);
+          if (attempts.size <= 10_000) return;
         }
-        while (failures.size > 10_000) {
-          failures.delete(failures.keys().next().value);
+        while (attempts.size > 10_000) {
+          attempts.delete(attempts.keys().next().value);
         }
       }
     },
     clear(key) {
-      failures.delete(key);
+      attempts.delete(key);
     },
   };
 }
@@ -186,6 +188,8 @@ export function createPortalServer({
   maxLoginAttempts = MAX_LOGIN_ATTEMPTS,
   maxIpLoginAttempts = MAX_IP_LOGIN_ATTEMPTS,
   rateLimitWindowMs = RATE_LIMIT_WINDOW_MS,
+  maxRegistrationsPerIp = MAX_REGISTRATIONS_PER_IP,
+  registrationWindowMs = REGISTRATION_WINDOW_MS,
   termsVersion = TERMS_VERSION,
   logger = console,
 }) {
@@ -195,7 +199,8 @@ export function createPortalServer({
   }
 
   const commonHeaders = responseHeaders(cookieSecure);
-  const loginLimiter = createLoginLimiter(rateLimitWindowMs);
+  const loginLimiter = createAttemptLimiter(rateLimitWindowMs);
+  const registrationLimiter = createAttemptLimiter(registrationWindowMs);
 
   async function getAuthenticatedSession(request) {
     const token = readCookie(request, SESSION_COOKIE);
@@ -245,6 +250,85 @@ export function createPortalServer({
       return;
     }
 
+    if (method === "POST" && url.pathname === "/api/auth/register") {
+      const remoteAddress = request.socket.remoteAddress || "unknown";
+      const now = Date.now();
+      if (registrationLimiter.isLimited(remoteAddress, now, maxRegistrationsPerIp)) {
+        throw new HttpError(
+          429,
+          "REGISTRATION_RATE_LIMITED",
+          "Too many account creation attempts. Try again later.",
+        );
+      }
+      registrationLimiter.recordAttempt(remoteAddress, now);
+
+      const body = await readJson(request);
+      const username = normalizeUsername(body.username);
+      if (!username) {
+        throw new HttpError(
+          400,
+          "INVALID_USERNAME",
+          "Use 3–32 letters, numbers, dots, underscores, or hyphens for the username.",
+        );
+      }
+      if (!isValidGuestPassword(body.password)) {
+        throw new HttpError(
+          400,
+          "INVALID_PASSWORD",
+          "Guest passwords must contain 12–128 characters.",
+        );
+      }
+      if (body.acceptedTerms !== true) {
+        throw new HttpError(400, "TERMS_REQUIRED", "Accept the network terms to create an account.");
+      }
+
+      const token = randomBytes(32).toString("base64url");
+      const tokenHash = hashSessionToken(token);
+      const sessionId = randomUUID();
+      const createdAt = new Date();
+      const expiresAt = new Date(createdAt.getTime() + sessionTtlHours * 60 * 60 * 1000);
+      const client = await pool.connect();
+      try {
+        await client.query("BEGIN");
+        const account = await createGuestAccount(client, username, body.password);
+        const user = account.rows[0];
+        await client.query(
+          `INSERT INTO auth_sessions
+             (id, token_hash, user_id, created_at, expires_at, terms_version, terms_accepted_at)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+          [sessionId, tokenHash, user.id, createdAt, expiresAt, termsVersion, createdAt],
+        );
+        await recordAuditEvent(client, {
+          actorUserId: user.id,
+          action: "guest_account_registered",
+          targetUserId: user.id,
+          termsVersion,
+        });
+        await client.query("COMMIT");
+        sendJson(
+          response,
+          201,
+          { user: { username: user.username, role: "guest" } },
+          {
+            "Set-Cookie": setSessionCookie(
+              token,
+              sessionTtlHours * 60 * 60,
+              cookieSecure,
+            ),
+          },
+        );
+      } catch (error) {
+        await client.query("ROLLBACK");
+        if (error.code === "23505") {
+          throw new HttpError(409, "USERNAME_TAKEN", "That username is unavailable.");
+        }
+        throw error;
+      } finally {
+        client.release();
+      }
+      return;
+    }
+
     if (method === "POST" && url.pathname === "/api/auth/login") {
       const body = await readJson(request);
       const username = normalizeUsername(body.username);
@@ -288,8 +372,8 @@ export function createPortalServer({
         user?.password_hash || DUMMY_PASSWORD_HASH,
       );
       if (!user || !matches || !user.active || user.role !== role) {
-        loginLimiter.recordFailure(limiterKey, now);
-        loginLimiter.recordFailure(remoteAddress, now);
+        loginLimiter.recordAttempt(limiterKey, now);
+        loginLimiter.recordAttempt(remoteAddress, now);
         throw new HttpError(401, "INVALID_CREDENTIALS", "Username or password is incorrect.");
       }
       loginLimiter.clear(limiterKey);

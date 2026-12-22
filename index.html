@@ -48,7 +48,7 @@
             <div class="card-heading">
               <div>
                 <p class="card-kicker">YOU’RE OUR GUEST</p>
-                <h2>Guest sign in</h2>
+                <h2 id="portal-title">Guest sign in</h2>
               </div>
               <div class="signal-stamp" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none">
@@ -75,11 +75,11 @@
             <form id="portal-form">
               <label class="form-field" for="guest-username">
                 <span>Username</span>
-                <input id="guest-username" name="username" type="text" autocomplete="username" placeholder="Your guest username" required>
+                <input id="guest-username" name="username" type="text" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" placeholder="Choose a username" required>
               </label>
               <label class="form-field" for="guest-password">
-                <span>Password</span>
-                <input id="guest-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                <span id="password-label">Password</span>
+                <input id="guest-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" placeholder="Your password" required>
               </label>
               <label class="consent-row" for="terms-accepted">
                 <input id="terms-accepted" name="terms-accepted" type="checkbox">
@@ -96,7 +96,8 @@
               <p id="portal-error" class="form-feedback" role="alert" aria-live="polite"></p>
             </form>
 
-            <p class="demo-notice">Your venue admin must create your account before you sign in.</p>
+            <button id="portal-mode-toggle" class="portal-mode-toggle" type="button">Need an account? Create one</button>
+            <p id="portal-mode-notice" class="demo-notice">Create an account here or sign in with an existing guest account.</p>
 
             <details class="terms-details" id="terms">
               <summary>Read the sample terms</summary>

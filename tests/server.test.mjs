@@ -17,6 +17,7 @@ async function createTestApp(t, options = {}) {
     cookieSecure: options.cookieSecure ?? false,
     maxLoginAttempts: options.maxLoginAttempts ?? 8,
     maxIpLoginAttempts: options.maxIpLoginAttempts ?? 40,
+    maxRegistrationsPerIp: options.maxRegistrationsPerIp ?? 8,
     rateLimitWindowMs: 60_000,
     logger: { error() {} },
   });
@@ -153,6 +154,72 @@ test("guest terms, role separation, account creation, and admin revocation work"
     headers: { cookie: guest.cookie },
   });
   assert.equal(revokedSession.status, 401);
+});
+
+test("guests can register, accept terms, and receive a guest session", async (t) => {
+  const { origin, pool } = await createTestApp(t);
+  const response = await postJson(origin, "/api/auth/register", {
+    username: " New.Guest ",
+    password: "new-guest-password-123",
+    acceptedTerms: true,
+    role: "admin",
+  });
+
+  assert.equal(response.status, 201);
+  assert.deepEqual((await response.json()).user, {
+    username: "new.guest",
+    role: "guest",
+  });
+  assert.match(response.headers.get("set-cookie"), /HttpOnly/);
+  assert.match(response.headers.get("set-cookie"), /SameSite=Strict/);
+
+  const cookie = response.headers.get("set-cookie").split(";")[0];
+  const currentUser = await fetch(`${origin}/api/auth/me`, {
+    headers: { cookie },
+  });
+  assert.deepEqual((await currentUser.json()).user, {
+    username: "new.guest",
+    role: "guest",
+  });
+
+  const account = await pool.query(
+    "SELECT role, password_hash FROM users WHERE username = $1",
+    ["new.guest"],
+  );
+  assert.equal(account.rows[0].role, "guest");
+  assert.notEqual(account.rows[0].password_hash, "new-guest-password-123");
+
+  const acceptance = await pool.query(
+    "SELECT terms_version FROM audit_events WHERE action = 'guest_account_registered'",
+  );
+  assert.equal(acceptance.rows[0].terms_version, "sample-2026-01");
+
+  const duplicate = await postJson(origin, "/api/auth/register", {
+    username: "new.guest",
+    password: "another-guest-password",
+    acceptedTerms: true,
+  });
+  assert.equal(duplicate.status, 409);
+
+  const missingConsent = await postJson(origin, "/api/auth/register", {
+    username: "consent.missing",
+    password: "new-guest-password-123",
+    acceptedTerms: false,
+  });
+  assert.equal(missingConsent.status, 400);
+});
+
+test("limits the number of self-registrations from one address", async (t) => {
+  const { origin } = await createTestApp(t, { maxRegistrationsPerIp: 1 });
+  const register = (username) =>
+    postJson(origin, "/api/auth/register", {
+      username,
+      password: "new-guest-password-123",
+      acceptedTerms: true,
+    });
+
+  assert.equal((await register("first.guest")).status, 201);
+  assert.equal((await register("second.guest")).status, 429);
 });
 
 test("rejects cross-origin account changes", async (t) => {

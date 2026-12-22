@@ -3,10 +3,11 @@
 A branded guest sign-in portal and staff console with a Node.js API and
 PostgreSQL database. The sample venue is named **Fieldhouse**.
 
-Guest and admin credentials are checked against real accounts. Staff can
-create, disable, and re-enable guest accounts, view portal sign-ins, and revoke
-those sign-ins. Passwords are stored as scrypt hashes; browser sessions use
-opaque, HttpOnly cookies whose hashes are stored in the database.
+Guest and admin credentials are checked against real accounts. Guests can
+create their own guest accounts, and staff can also create, disable, and
+re-enable guest accounts, view portal sign-ins, and revoke those sign-ins.
+Passwords are stored as scrypt hashes; browser sessions use opaque, HttpOnly
+cookies whose hashes are stored in the database.
 
 ## What this does — and does not do
 
@@ -25,8 +26,8 @@ own data and log retention in the venue's privacy notice.
 
 Other current limits:
 
-- Guest accounts are created by admins; there is no guest self-registration,
-  email/SMS verification, password reset, or payment flow.
+- Guest self-registration uses username and password without email/SMS
+  verification. There is no password reset or payment flow.
 - Sessions have an absolute expiry (8 hours by default); there is no idle
   timeout or device-level session control.
 - Login throttling is in memory. Keep the demo to one app instance; limits are
@@ -66,6 +67,38 @@ The initial admin is created the first time the app starts if there is no
 active admin in the database. Once provisioned, the bootstrap variables are
 not needed for normal restarts. Keep `.env` out of version control.
 
+## Free demo hosting: Render + Neon
+
+For a short demo, the app can run as a Render free web service with a Neon
+free PostgreSQL project. Free tiers can sleep, have usage limits, and do not
+provide production guarantees. Render's free service may take about a minute
+to wake after inactivity; Neon free compute scales to zero. Do not use this
+setup for real guest data.
+
+1. Create a Neon free project and copy its pooled PostgreSQL connection string.
+   Keep it private.
+2. In Render, create a **Web Service** from this GitHub repository and the
+   `main` branch. Choose the **Free** instance, build command `npm ci`, start
+   command `npm start`, and one instance.
+3. Set these environment variables in Render:
+   - `NODE_ENV=production`
+   - `DATABASE_URL` — the Neon pooled connection string, stored as a secret
+   - `BOOTSTRAP_ADMIN_USERNAME` — a valid admin username
+   - `BOOTSTRAP_ADMIN_PASSWORD` — a unique random password of 16–128
+     characters, stored as a secret
+   - `SESSION_TTL_HOURS=8`
+   - `PORTAL_TERMS_VERSION=sample-2026-01` for this sample demo notice
+4. Deploy and wait for the service to become live. Verify
+   `https://<render-service>.onrender.com/api/health`.
+5. Sign in at `/admin.html` with the bootstrap admin credentials. Guests can
+   create their own accounts from the guest page and sign in immediately.
+6. After confirming admin access, remove the two `BOOTSTRAP_ADMIN_*`
+   variables and redeploy. Share the HTTPS URL with the colleague.
+
+Use synthetic accounts and sample terms for the presentation. Render's free
+web service may sleep after inactivity, so open the link early to allow it to
+wake. Review both providers' current usage limits before deploying.
+
 ## DigitalOcean App Platform deployment
 
 App Platform can host the web service and connect it to PostgreSQL. Deployment
@@ -88,15 +121,15 @@ or password should be shared in chat.
    - `SESSION_TTL_HOURS=8` (optional; allowed range is 1–24)
    - `PORTAL_TERMS_VERSION` — a version matching the venue-approved notice
 5. Deploy and wait for the service health check to pass. Verify
-   `https://<app-domain>/api/health`, then sign in to the staff console and
-   create a guest account for the demonstration.
+   `https://<app-domain>/api/health`, then sign in to the staff console.
+   Guests can self-register from the guest portal for the demonstration.
 6. After confirming the admin account works, remove the two
    `BOOTSTRAP_ADMIN_*` variables from App Platform and redeploy. The existing
    admin remains in PostgreSQL; these variables are only for initial
    provisioning.
-7. Give the colleague the HTTPS app URL and a guest account. Share admin
-   credentials through a secure channel, not in this repository or a public
-   message. Test the demonstration flow from a separate device/network.
+7. Give the colleague the HTTPS app URL. Share admin credentials through a
+   secure channel, not in this repository or a public message. Test the
+   demonstration flow from a separate device/network.
 
 App Platform provides HTTPS for its app domain. A custom domain can be added
 in the control panel if needed. Keep the app and database in the same region,
